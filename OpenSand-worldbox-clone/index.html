@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenSand (WorldBox-like)</title>
+    <style>
+      html, body { margin:0; height:100%; background:#0b0e13; color:#e6e6e6; font-family:system-ui,-apple-system,Segoe UI,Roboto; }
+      .bar { display:flex; gap:.5rem; align-items:center; padding:.5rem .75rem; background:#11151c; border-bottom:1px solid #202734; position:sticky; top:0; z-index:2; }
+      .wrap { display:grid; grid-template-columns: 280px 1fr; gap:0; height: calc(100% - 44px); }
+      .sidebar { background:#0f131a; border-right:1px solid #202734; overflow:auto; padding:.75rem; }
+      .sidebar h3 { margin:.75rem 0 .35rem; font-size:.95rem; color:#c9e4ff; letter-spacing:.02em }
+      .sidebar button, .sidebar select, .sidebar input[type="range"]{ width:100%; margin:.25rem 0; padding:.5rem .6rem; background:#1a2130; color:#dbe9ff; border:1px solid #2a3244; border-radius:.6rem; }
+      .sidebar .row{ display:flex; gap:.5rem }
+      .sidebar small{ color:#9fb3c8 }
+      .canvas-wrap { position:relative; overflow:hidden; background:#0b0e13; }
+      canvas { image-rendering: pixelated; background:#000; }
+      .hud { position:absolute; left:.5rem; bottom:.5rem; background:rgba(17,21,28,.6); padding:.4rem .6rem; border-radius:.5rem; font-size:.8rem; }
+      .toast { position:absolute; right:.5rem; top:.5rem; background:#11151c; padding:.4rem .6rem; border-radius:.5rem; font-size:.85rem; border:1px solid #223044 }
+      a { color:#a8d1ff }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <strong>OpenSand</strong>
+      <span style="opacity:.7">— a lightweight, static-hosted god sandbox</span>
+      <div style="margin-left:auto; display:flex; gap:.5rem; align-items:center">
+        <button id="btnPlayPause" title="Space">⏯️</button>
+        <button id="btnStep" title="Period">Step</button>
+        <label style="display:flex; gap:.5rem; align-items:center">Speed <input type="range" id="speed" min="1" max="10" value="4" /></label>
+        <button id="btnSave">💾 Save</button>
+        <button id="btnLoad">📂 Load</button>
+        <button id="btnReset">♻️ New</button>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">Help</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <aside class="sidebar">
+        <h3>World</h3>
+        <div class="row">
+          <input id="seed" placeholder="Seed (blank=random)" />
+          <button id="gen">Generate</button>
+        </div>
+        <label>Map Size
+          <select id="mapSize">
+            <option value="192">Small (192²)</option>
+            <option value="256" selected>Medium (256²)</option>
+            <option value="320">Large (320²)</option>
+          </select>
+        </label>
+        <label>Water Level <input type="range" id="water" min="-10" max="20" value="5" /></label>
+        <label>Temp Offset <input type="range" id="tempOffset" min="-20" max="20" value="0" /></label>
+        <label>Moisture Offset <input type="range" id="moistOffset" min="-20" max="20" value="0" /></label>
+
+        <h3>God Powers</h3>
+        <select id="tool">
+          <option value="paint_land">🟫 Paint Land</option>
+          <option value="paint_water">🟦 Paint Water</option>
+          <option value="plant_forest">🌲 Plant Forest</option>
+          <option value="spawn_sheep">🐑 Spawn Herbivore</option>
+          <option value="spawn_wolf">🐺 Spawn Carnivore</option>
+          <option value="spawn_human">🧑 Spawn Human</option>
+          <option value="meteor">☄️ Meteor</option>
+          <option value="tornado">🌪️ Tornado</option>
+          <option value="earthquake">🌋 Earthquake</option>
+          <option value="fire">🔥 Ignite</option>
+        </select>
+        <label>Brush Size <input type="range" id="brush" min="1" max="12" value="3" /></label>
+
+        <h3>Civilizations</h3>
+        <button id="btnFoundVillage">🏠 Found Village</button>
+        <button id="btnToggleBorders">🗺️ Toggle Borders</button>
+        <small>Villagers gather, build, and may wage war if resources are scarce.</small>
+
+        <h3>Debug</h3>
+        <button id="btnHeat">Toggle Temp Overlay</button>
+        <button id="btnMoist">Toggle Moisture Overlay</button>
+        <button id="btnBiome">Toggle Biome Overlay</button>
+        <button id="btnFps">Toggle FPS</button>
+      </aside>
+      <main class="canvas-wrap">
+        <canvas id="game" width="1024" height="1024"></canvas>
+        <div class="hud" id="hud"></div>
+        <div class="toast" id="toast" style="display:none"></div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

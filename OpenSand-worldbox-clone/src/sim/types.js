@@ -1,0 +1,11 @@
+export const TILE = {
+  WATER: 0,
+  SAND: 1,
+  GRASS: 2,
+  FOREST: 3,
+  MOUNTAIN: 4,
+  SNOW: 5,
+  BURNT: 6,
+};
+export const BIOME = { OCEAN:0, BEACH:1, PLAINS:2, FOREST:3, JUNGLE:4, TAIGA:5, DESERT:6, TUNDRA:7, ALPINE:8 };
+export const ENTITY = { HERB:1, CARN:2, HUMAN:3, FIRE:4, TORNADO:5, METEOR:6 };
